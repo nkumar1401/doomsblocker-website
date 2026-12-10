@@ -7,6 +7,7 @@ export const SITE_CONFIG = {
   tagline: 'Calm digital tools for focus, study, and family wellbeing.',
   googlePlayBaseUrl:
     'https://play.google.com/store/apps/details?id=com.doomsblocker.app',
+  isPlayStoreLive: false,
   supportEmail: 'nkbhagatkar@gmail.com',
   businessEmail: 'nkbhagatkar@gmail.com',
   kidsModePricing: {

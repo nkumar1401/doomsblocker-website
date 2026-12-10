@@ -3,6 +3,7 @@ import { Link, useLocation } from 'react-router-dom';
 import { Menu, X } from 'lucide-react';
 import { Logo } from './Logo';
 import { PlayStoreButton } from './PlayStoreButton';
+import { SITE_CONFIG } from '../config/site';
 
 export interface NavbarProps {
   readonly minimal?: boolean;
@@ -26,7 +27,9 @@ export function Navbar({ minimal = false }: Readonly<NavbarProps>) {
           <div className="flex items-center gap-3">
             <Logo />
             <span className="hidden rounded-full bg-surface-low px-3 py-1 font-display text-xs font-medium text-secondary border border-outline-variant/50 sm:inline-flex">
-              Official Google Play App
+              {SITE_CONFIG.isPlayStoreLive
+                ? 'Official Google Play App'
+                : 'Closed Testing • Coming Soon'}
             </span>
           </div>
           <PlayStoreButton

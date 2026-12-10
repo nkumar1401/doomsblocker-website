@@ -1,4 +1,5 @@
-import { ArrowUpRight, Smartphone } from 'lucide-react';
+import { ArrowUpRight, Clock, Smartphone } from 'lucide-react';
+import { SITE_CONFIG } from '../config/site';
 import { useUtmPlayLink } from '../hooks/useUtmPlayLink';
 
 export interface PlayStoreButtonProps {
@@ -23,6 +24,25 @@ export function PlayStoreButton({
     variant === 'primary'
       ? 'bg-primary-container text-white hover:bg-primary shadow-sm'
       : 'bg-surface-low text-on-surface border border-outline-variant/60 hover:bg-surface-container';
+
+  if (!SITE_CONFIG.isPlayStoreLive) {
+    const disabledStyles =
+      variant === 'primary'
+        ? 'bg-surface-container text-on-surface border border-outline-variant/60 cursor-not-allowed opacity-90'
+        : 'bg-surface-low text-on-surface border border-outline-variant/60 cursor-not-allowed opacity-90';
+
+    return (
+      <button
+        type="button"
+        disabled
+        title="Currently in Google Play Closed Testing — Coming Soon"
+        className={`${baseStyles} ${disabledStyles} ${className}`}
+      >
+        <Clock className="h-4 w-4 shrink-0" />
+        <span>Coming Soon • Closed Testing</span>
+      </button>
+    );
+  }
 
   return (
     <a
